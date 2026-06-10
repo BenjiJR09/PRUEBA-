@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bienvenido a Bazar Doña Choca. Todo lo que buscas para tu hogar, antojos, ropa, juguetes y peluches en un solo lugar con la mejor atención.">
+    <meta name="keywords" content="bazar, gaseosas, galletas, ropa, juguetes, peluches, compras, hogar">
+    <title>Bazar Doña Choca - Todo para tu hogar y familia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#E63946',
+                        brandYellow: '#FFC300',
+                        brandDark: '#1D3557',
+                        brandLight: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome para Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #E63946 0%, #b82d38 100%);
+        }
+        /* Custom Lightbox Minimalista */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox.active { display: flex; }
+    </style>
+</head>
+<body class="bg-brandLight text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/59112345678?text=Hola%20Bazar%20Do%C3%B1a%20Choca,%20quiero%20hacer%20una%20consulta." 
+       target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 z-50 flex items-center justify-center w-16 h-16"
+       aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- NAVBAR -->
+    <nav class="bg-white sticky top-0 z-40 shadow-md cookies-sticky">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-2xl font-black text-brandRed tracking-wider">BAZAR <span class="text-brandYellow drop-shadow-[1px_1px_0_rgba(0,0,0,0.8)]">DOÑA CHOCA</span></span>
+            </a>
+            <div class="hidden md:flex space-x-6 font-medium text-slate-600">
+                <a href="#categorias" class="hover:text-brandRed transition">Categorías</a>
+                <a href="#destacados" class="hover:text-brandRed transition">Productos</a>
+                <a href="#promociones" class="hover:text-brandRed transition">Ofertas</a>
+                <a href="#beneficios" class="hover:text-brandRed transition">Nosotros</a>
+                <a href="#ubicacion" class="hover:text-brandRed transition">Ubicación</a>
+            </div>
+            <a href="https://wa.me/59112345678" target="_blank" class="bg-brandRed text-white px-5 py-2.5 rounded-full font-bold shadow-md hover:bg-red-600 transition flex items-center space-x-2">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>Pedir Ahora</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="gradient-bg text-white relative overflow-hidden py-16 lg:py-24 min-h-[80vh] flex items-center">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000" class="text-center lg:text-left space-y-6">
+                <span class="bg-brandYellow text-slate-900 font-extrabold px-4 py-1.5 rounded-full text-sm uppercase tracking-wide inline-block shadow-sm">
+                    ¡Tu Bazar de Confianza!
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight drop-shadow-sm">
+                    Bienvenido a <br><span class="text-brandYellow">Bazar Doña Choca</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-red-50 opacity-90 max-w-xl mx-auto lg:mx-0">
+                    Todo lo que buscas para tu hogar y tu familia en un solo lugar. Calidad, calidez y los mejores precios del barrio.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#destacados" class="bg-brandYellow text-slate-900 font-black px-8 py-4 rounded-xl shadow-lg hover:bg-amber-400 hover:-translate-y-0.5 transition transform text-center">
+                        <i class="fas fa-shopping-basket mr-2"></i> Ver Productos
+                    </a>
+                    <a href="https://wa.me/59112345678" target="_blank" class="bg-white text-brandRed font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-slate-100 hover:-translate-y-0.5 transition transform text-center flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl text-[#25D366]"></i> Contactar por WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1000" class="relative mx-auto lg:ml-auto max-w-md lg:max-w-none">
+                <div class="absolute -inset-2 bg-brandYellow rounded-3xl blur-xl opacity-30 transform rotate-3"></div>
+                <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=800&q=80" 
+                     alt="Interior moderno de un bazar surtido" 
+                     class="relative rounded-2xl shadow-2xl border-4 border-white object-cover w-full h-[350px] sm:h-[450px]"
+                     loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SECCIÓN DE CATEGORÍAS -->
+    <section id="categorias" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4" data-aos="fade-up">Explora Nuestras Categorías</h2>
+            <div class="w-24 h-1.5 bg-brandYellow mx-auto rounded-full mb-4"></div>
+            <p class="text-slate-600">Tenemos una variedad cuidadosamente seleccionada para cubrir cada una de tus necesidades diarias.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <!-- Gaseosas -->
+            <div data-aos="zoom-in" data-aos-delay="100" class="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 text-center flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl mb-4 bg-red-50 aspect-square flex items-center justify-center relative">
+                    <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" alt="Gaseosas refrescantes" class="object-cover w-full h-full group-hover:scale-110 transition duration-300" loading="lazy">
+                    <span class="absolute top-2 left-2 text-2xl">🥤</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Gaseosas</h3>
+                    <p class="text-xs text-slate-500 mt-1">Refrescantes y bien frías.</p>
+                </div>
+            </div>
+            <!-- Galletas -->
+            <div data-aos="zoom-in" data-aos-delay="200" class="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 text-center flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl mb-4 bg-amber-50 aspect-square flex items-center justify-center relative">
+                    <img src="https://images.unsplash.com/photo-1558961312-50346c099379?auto=format&fit=crop&w=300&q=80" alt="Galletas variadas" class="object-cover w-full h-full group-hover:scale-110 transition duration-300" loading="lazy">
+                    <span class="absolute top-2 left-2 text-2xl">🍪</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Galletas</h3>
+                    <p class="text-xs text-slate-500 mt-1">Dulces y saladas para el antojo.</p>
+                </div>
+            </div>
+            <!-- Ropa -->
+            <div data-aos="zoom-in" data-aos-delay="300" class="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 text-center flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl mb-4 bg-blue-50 aspect-square flex items-center justify-center relative">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=300&q=80" alt="Ropa de temporada" class="object-cover w-full h-full group-hover:scale-110 transition duration-300" loading="lazy">
+                    <span class="absolute top-2 left-2 text-2xl">👕</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Ropa</h3>
+                    <p class="text-xs text-slate-500 mt-1">Prendas cómodas para todos.</p>
+                </div>
+            </div>
+            <!-- Juguetes -->
+            <div data-aos="zoom-in" data-aos-delay="400" class="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 text-center flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl mb-4 bg-yellow-50 aspect-square flex items-center justify-center relative">
+                    <img src="https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=300&q=80" alt="Juguetes divertidos" class="object-cover w-full h-full group-hover:scale-110 transition duration-300" loading="lazy">
+                    <span class="absolute top-2 left-2 text-2xl">🚗</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Juguetes</h3>
+                    <p class="text-xs text-slate-500 mt-1">Diversión garantizada para niños.</p>
+                </div>
+            </div>
+            <!-- Peluches -->
+            <div data-aos="zoom-in" data-aos-delay="500" class="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 text-center flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl mb-4 bg-purple-50 aspect-square flex items-center justify-center relative">
+                    <img src="https://images.unsplash.com/photo-1559440668-b32bc780df7a?auto=format&fit=crop&w=300&q=80" alt="Peluches tiernos" class="object-cover w-full h-full group-hover:scale-110 transition duration-300" loading="lazy">
+                    <span class="absolute top-2 left-2 text-2xl">🧸</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Peluches</h3>
+                    <p class="text-xs text-slate-500 mt-1">Detalles tiernos y abrazables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PRODUCTOS DESTACADOS -->
+    <section id="destacados" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4" data-aos="fade-up">Productos Destacados</h2>
+                <div class="w-24 h-1.5 bg-brandRed mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600">Nuestros productos más pedidos. ¡Haz clic en consultar para apartar el tuyo vía WhatsApp!</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tarjeta Producto Estructura Reutilizable -->
+                <!-- P1: Coca-Cola -->
+                <div data-aos="fade-up" data-aos-delay="100" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80" alt="Coca-Cola 2L" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Gaseosas</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Coca-Cola 2 Litros</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 11.00</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Coca-Cola%202L" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P2: Pepsi -->
+                <div data-aos="fade-up" data-aos-delay="200" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=400&q=80" alt="Pepsi 2L" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Gaseosas</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Pepsi 2 Litros</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 10.00</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Pepsi%202L" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P3: Oreo -->
+                <div data-aos="fade-up" data-aos-delay="300" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558961312-50346c099379?auto=format&fit=crop&w=400&q=80" alt="Galletas Oreo" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Galletas</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Galletas Oreo</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 5.00</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Galletas%20Oreo" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P4: Chocolinas -->
+                <div data-aos="fade-up" data-aos-delay="400" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=400&q=80" alt="Galletas Chocolinas" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Galletas</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Galletas Chocolinas</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 6.50</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Galletas%20Chocolinas" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P5: Camisetas y Poleras -->
+                <div data-aos="fade-up" data-aos-delay="100" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=400&q=80" alt="Camisetas Variadas" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Ropa</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Camisetas y Poleras</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 45.00</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Camisetas%20y%20Poleras" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P6: Muñecas -->
+                <div data-aos="fade-up" data-aos-delay="200" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559251606-c623743a6d76?auto=format&fit=crop&w=400&q=80" alt="Muñecas de Juguete" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Juguetes</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Muñecas de Juguete</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 35.00</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Muñecas" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P7: Autos de Juguete -->
+                <div data-aos="fade-up" data-aos-delay="300" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=400&q=80" alt="Autos de juguete" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Juguetes</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Autos de Juguete</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 25.00</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Autos%20de%20Juguete" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P8: Peluches Gigantes -->
+                <div data-aos="fade-up" data-aos-delay="400" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="h-52 bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559440668-b32bc780df7a?auto=format&fit=crop&w=400&q=80" alt="Osos de Peluche Gigantes" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brandRed uppercase">Peluches</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-1">Peluches Gigantes</h3>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xl font-black text-slate-900">Bs. 120.00</span>
+                            <a href="https://wa.me/59112345678?text=Hola,%20solicito%20información%20de:%20Peluches%20Gigantes" target="_blank" class="bg-brandRed hover:bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition flex items-center space-x-1">
+                                <span>Consultar</span> <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROMOCIONES ESPECIALES -->
+    <section id="promociones" class="py-16 gradient-bg text-white overflow-hidden relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+            <h2 class="text-3xl sm:text-5xl font-black mb-4 tracking-wide animate-pulse text-brandYellow">🔥 OFERTAS DE LA SEMANA 🔥</h2>
+            <p class="text-red-100 max-w-xl mx-auto mb-10 text-lg">Aprovecha estos súper descuentos antes de que el tiempo se agote. ¡Solo en local!</p>
+            
+            <!-- Contador Regresivo Mínimalista -->
+            <div class="flex justify-center gap-3 sm:gap-6 mb-12 text-slate-900 font-black">
+                <div class="bg-white px-4 py-3 sm:px-6 sm:py-4 rounded-2xl min-w-[70px] sm:min-w-[90px] shadow-lg">
+                    <span id="days" class="block text-2xl sm:text-4xl text-brandRed">03</span>
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Días</span>
+                </div>
+                <div class="bg-white px-4 py-3 sm:px-6 sm:py-4 rounded-2xl min-w-[70px] sm:min-w-[90px] shadow-lg">
+                    <span id="hours" class="block text-2xl sm:text-4xl text-brandRed">12</span>
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Horas</span>
+                </div>
+                <div class="bg-white px-4 py-3 sm:px-6 sm:py-4 rounded-2xl min-w-[70px] sm:min-w-[90px] shadow-lg">
+                    <span id="minutes" class="block text-2xl sm:text-4xl text-brandRed">45</span>
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Min</span>
+                </div>
+                <div class="bg-white px-4 py-3 sm:px-6 sm:py-4 rounded-2xl min-w-[70px] sm:min-w-[90px] shadow-lg">
+                    <span id="seconds" class="block text-2xl sm:text-4xl text-brandRed">00</span>
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Seg</span>
+                </div>
+            </div>
+
+            <!-- Grid Ofertas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-slate-900 text-left">
+                <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-brandYellow flex flex-col justify-between transform hover:scale-105 transition duration-300">
+                    <div>
+                        <span class="bg-red-100 text-brandRed text-xs font-bold px-2.5 py-1 rounded-full">Súper Combo</span>
+                        <h3 class="font-black text-xl mt-2 text-slate-800">2 Gaseosas por Bs. 20</h3>
+                        <p class="text-sm text-slate-500 mt-2">Aplica para Coca-Cola o Pepsi de 2L seleccionadas.</p>
+                    </div>
+                    <a href="https://wa.me/59112345678?text=Quiero%20la%20oferta%20de%202%20Gaseosas%20por%20Bs.%2020" target="_blank" class="mt-6 block text-center bg-brandRed text-white py-2 rounded-xl font-bold hover:bg-red-600 transition text-sm">Pedir Oferta</a>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-brandYellow flex flex-col justify-between transform hover:scale-105 transition duration-300">
+                    <div>
+                        <span class="bg-red-100 text-brandRed text-xs font-bold px-2.5 py-1 rounded-full">Para Compartir</span>
+                        <h3 class="font-black text-xl mt-2 text-slate-800">3 Paquetes de Galletas por Bs. 15</h3>
+                        <p class="text-sm text-slate-500 mt-2">Combina tus sabores favoritos Oreo y Chocolinas.</p>
+                    </div>
+                    <a href="https://wa.me/59112345678?text=Quiero%20la%20oferta%20de%203%20paquetes%20de%20galletas%20por%20Bs.%2015" target="_blank" class="mt-6 block text-center bg-brandRed text-white py-2 rounded-xl font-bold hover:bg-red-600 transition text-sm">Pedir Oferta</a>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-brandYellow flex flex-col justify-between transform hover:scale-105 transition duration-300">
+                    <div>
+                        <span class="bg-red-100 text-brandRed text-xs font-bold px-2.5 py-1 rounded-full">Liquidación</span>
+                        <h3 class="font-black text-xl mt-2 text-slate-800">20% DE DESCUENTO</h3>
+                        <p class="text-sm text-slate-500 mt-2">En juguetes seleccionados de stock y estanterías principales.</p>
+                    </div>
+                    <a href="https://wa.me/59112345678?text=Quiero%20saber%20mas%20del%2020%25%20de%20descuento%20en%20juguetes" target="_blank" class="mt-6 block text-center bg-brandRed text-white py-2 rounded-xl font-bold hover:bg-red-600 transition text-sm">Ver Modelos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BENEFICIOS -->
+    <section id="beneficios" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+            <div data-aos="fade-right">
+                <span class="text-brandRed font-bold text-sm tracking-widest uppercase">¿Por qué elegirnos?</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-6">El rincón favorito de las familias del barrio</h2>
+                <p class="text-slate-600 mb-6">En Bazar Doña Choca no solo vendemos productos, brindamos una experiencia cercana y de confianza para asegurar la felicidad de tu hogar.</p>
+                <div class="w-16 h-1 bg-brandYellow rounded-full"></div>
+            </div>
+            
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div data-aos="fade-up" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start space-x-4">
+                    <div class="bg-red-50 text-brandRed p-3 rounded-xl"><i class="fas fa-boxes-stacked text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900">Amplia Variedad</h3>
+                        <p class="text-sm text-slate-500 mt-1">Todo lo que buscas en un solo lugar sin dar vueltas.</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start space-x-4">
+                    <div class="bg-yellow-50 text-amber-500 p-3 rounded-xl"><i class="fas fa-tags text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900">Precios Accesibles</h3>
+                        <p class="text-sm text-slate-500 mt-1">Cuidamos tu bolsillo con ofertas insuperables todo el año.</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start space-x-4">
+                    <div class="bg-green-50 text-green-500 p-3 rounded-xl"><i class="fas fa-heart text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900">Atención Amable</h3>
+                        <p class="text-sm text-slate-500 mt-1">Te atendemos con una sonrisa y la calidez que mereces.</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start space-x-4">
+                    <div class="bg-purple-50 text-purple-500 p-3 rounded-xl"><i class="fas fa-star text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900">Calidad Garantizada</h3>
+                        <p class="text-sm text-slate-500 mt-1">Productos frescos, marcas reconocidas y garantizadas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIOS -->
+    <section class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4" data-aos="fade-up">Lo que Dicen Nuestros Clientes</h2>
+                <div class="w-24 h-1.5 bg-brandYellow mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div data-aos="zoom-in" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-brandYellow space-x-1 mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic">"Excelente atención y buenos precios. La señora de la caja atiende súper bien y siempre tienen gaseosas muy frías."</p>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mt-6 text-right text-sm">- María Delgado</h4>
+                </div>
+
+                <div data-aos="zoom-in" data-aos-delay="100" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-brandYellow space-x-1 mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic">"Siempre encuentro todo lo que necesito para las refacciones escolares de mis hijos y para el almuerzo rápido."</p>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mt-6 text-right text-sm">- Juan Carlos Ortiz</h4>
+                </div>
+
+                <div data-aos="zoom-in" data-aos-delay="200" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-brandYellow space-x-1 mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic">"Los juguetes y peluches son hermosos. Salvé un cumpleaños a último momento gracias a la variedad de Doña Choca."</p>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mt-6 text-right text-sm">- Andrea Claure</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. GALERÍA CON LIGHTBOX -->
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4" data-aos="fade-up">Galería de Nuestro Bazar</h2>
+            <div class="w-24 h-1.5 bg-brandRed mx-auto rounded-full mb-4"></div>
+            <p class="text-slate-600">Echa un vistazo a nuestras instalaciones y variedad disponible.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="overflow-hidden rounded-2xl h-64 bg-slate-200 shadow-sm group relative cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80" alt="Gaseosas" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white text-3xl"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="overflow-hidden rounded-2xl h-64 bg-slate-200 shadow-sm group relative cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1558961312-50346c099379?auto=format&fit=crop&w=600&q=80" alt="Galletas Variadas" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white text-3xl"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="overflow-hidden rounded-2xl h-64 bg-slate-200 shadow-sm group relative cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80" alt="Prendas y Ropa" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white text-3xl"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="overflow-hidden rounded-2xl h-64 bg-slate-200 shadow-sm group relative cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=600&q=80" alt="Juguetes divertidos" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white text-3xl"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="overflow-hidden rounded-2xl h-64 bg-slate-200 shadow-sm group relative cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1559440668-b32bc780df7a?auto=format&fit=crop&w=600&q=80" alt="Peluches hermosos" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white text-3xl"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="overflow-hidden rounded-2xl h-64 bg-slate-200 shadow-sm group relative cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80" alt="Interior Tienda" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white text-3xl"><i class="fas fa-expand"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERFAZ LIGHTBOX -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="absolute top-5 right-5 text-white text-4xl cursor-pointer">&times;</span>
+        <img id="lightbox-img" src="" alt="Imagen Ampliada" class="max-w-[90%] max-h-[85vh] rounded-xl shadow-2xl">
+    </div>
+
+    <!-- 8. UBICACIÓN Y HORARIOS -->
+    <section id="ubicacion" class="bg-slate-50 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" class="space-y-6">
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">Visítanos en Nuestro Local</h2>
+                <div class="w-20 h-1.5 bg-brandYellow rounded-full"></div>
+                <p class="text-slate-600">Ven hoy mismo a hacer tus compras cotidianas, escoger un regalo especial o llevar tus bebidas frescas preferidas.</p>
+                
+                <div class="space-y-4 font-medium">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-brandRed text-white p-3 rounded-xl w-12 h-12 flex items-center justify-center shadow-md"><i class="fas fa-map-marker-alt text-lg"></i></div>
+                        <span class="text-slate-700">Av. Principal Esquina Calle 4, Barrio Central, Santa Cruz, Bolivia.</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-brandRed text-white p-3 rounded-xl w-12 h-12 flex items-center justify-center shadow-md"><i class="fas fa-clock text-lg"></i></div>
+                        <span class="text-slate-700">Lunes a Sábado: 7:00 AM - 10:00 PM <br> Domingos: 8:00 AM - 4:00 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa Integrado Simulado / Placeholder Profesional Interactivo -->
+            <div data-aos="fade-left" class="w-full h-80 sm:h-96 rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-300 relative">
+                <!-- Se puede sustituir el src por un iframe real de Google Maps -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.4310502280267!2d-63.1821255!3d-17.7832815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQ3JzU5LjgiUyA2M8KwMTAnNTUuNyJX!5e0!3m2!1ses!2sbo!4v1623456789012!5m2!1ses!2sbo" 
+                        class="w-full h-full border-0" allowfullscreen="" loading="lazy" title="Mapa de ubicación"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACTO -->
+    <section id="contacto" class="py-20 gradient-bg text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <h2 class="text-3xl sm:text-5xl font-black" data-aos="fade-up">¿Tienes alguna duda o pedido especial?</h2>
+            <p class="text-red-100 text-lg sm:text-xl max-w-2xl mx-auto">No dudes en comunicarte con nosotros por cualquiera de nuestros canales digitales. ¡Te atenderemos de inmediato!</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 pt-4" data-aos="zoom-in">
+                <a href="https://wa.me/59112345678" target="_blank" class="bg-white text-slate-900 px-6 py-4 rounded-xl shadow-md font-bold flex items-center space-x-3 hover:bg-slate-100 transition w-64 justify-center">
+                    <i class="fab fa-whatsapp text-2xl text-[#25D366]"></i>
+                    <span>WhatsApp Doña Choca</span>
+                </a>
+                <a href="https://facebook.com" target="_blank" class="bg-white text-slate-900 px-6 py-4 rounded-xl shadow-md font-bold flex items-center space-x-3 hover:bg-slate-100 transition w-64 justify-center">
+                    <i class="fab fa-facebook text-2xl text-[#1877F2]"></i>
+                    <span>Bazar Doña Choca</span>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="bg-white text-slate-900 px-6 py-4 rounded-xl shadow-md font-bold flex items-center space-x-3 hover:bg-slate-100 transition w-64 justify-center">
+                    <i class="fab fa-instagram text-2xl text-[#E1306C]"></i>
+                    <span>@BazarDonaChoca</span>
+                </a>
+                <a href="tel:+59112345678" class="bg-white text-slate-900 px-6 py-4 rounded-xl shadow-md font-bold flex items-center space-x-3 hover:bg-slate-100 transition w-64 justify-center">
+                    <i class="fas fa-phone-alt text-xl text-brandRed"></i>
+                    <span>Llamar al +591 12345678</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <span class="text-xl font-black text-white tracking-wider">BAZAR <span class="text-brandYellow">DOÑA CHOCA</span></span>
+                <p class="text-xs text-slate-500 mt-2">Todo lo que buscas para tu hogar y tu familia en un solo lugar.</p>
+            </div>
+            
+            <div class="flex space-x-4 text-xl">
+                <a href="https://facebook.com" target="_blank" class="hover:text-white transition" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com" target="_blank" class="hover:text-white transition" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/59112345678" target="_blank" class="hover:text-white transition" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+            <div class="text-xs text-slate-500 text-center md:text-right">
+                &copy; <span id="year"></span> Bazar Doña Choca. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE ANIMACIONES Y LÓGICA -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar animaciones de scroll
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // Configuración año dinámico automático en footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // LÓGICA DEL CONTADOR REGRESIVO (Simulado: reinicia dinámicamente cada 3 días para producción continua)
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 3);
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // LÓGICA DEL LIGHTBOX DE GALERÍA
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(element) {
+            const imgUrl = element.querySelector('img').src;
+            lightboxImg.src = imgUrl;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Evita el scroll de fondo
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Habilita el scroll nuevamente
+        }
+    </script>
+</body>
+</html>
